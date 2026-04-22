@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 10 – Tony's Dynamic Café Menu</title>
+<style>
+body{
+     font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: #2c2c2c;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+.card{
+    width:420px;
+    background:white;
+    color:black;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+    border-radius:15px;
+    padding:20px;
+}
+h1{
+    color: #b8336a;
+    text-shadow: 1px 1px 2px #fff;
+}
+pre{
+    background:rgba(0,0,0,0.05);
+    padding:10px;
+    border-radius:10px;
+}
+ 
+</style>
+</head>
+<body>
+<h1>🍩 Tony's Digital Menu System</h1>
+<div class="card">
+  <h2>📋 Step 1: Menu Array</h2>
+  <pre id="output1"></pre>
+</div>
+<div class="card">
+  <h2>➕ Step 2: Add/Remove Items</h2>
+  <pre id="output2"></pre>
+</div>
+<div class="card">
+  <h2>🔁 Step 3: Show Full Menu (Loop)</h2>
+  <pre id="output3"></pre>
+</div>
+<div class="card">
+  <h2>💸 Step 4: Update Prices (map)</h2>
+  <pre id="output4"></pre>
+</div>
+<div class="card">
+  <h2>❄️ Step 5: Find Cold Drinks (filter)</h2>
+  <pre id="output5"></pre>
+</div>
+<script>
+const output1 = document.getElementById('output1');
+const output2 = document.getElementById('output2');
+const output3 = document.getElementById('output3');
+const output4 = document.getElementById('output4');
+ //step1
+  let  menuitems = ['Latte','Cappuccino','iced','Espresso','Mocha'];
+  output1.innerText =  `Original Menu: ${menuitems.join(',')}\n `;
+  output1.innerText +=  `First item: ${menuitems[0]}\n `;
+  output1.innerText +=  `Third item: ${menuitems[2]}\n `;
+  //step2
+  menuitems.push('apple');
+  menuitems.push('banana');
+  menuitems.pop();
+  menuitems.shift();
+  output2.innerText += `Updated Menu:${menuitems.join(',')}\n `;
+  //step3
+  for(i = 0; i < menuitems.length; i++)
+  output3.innerText += `☕ ${menuitems[i]} is available today! \n`;
+  //step4
+  let prices =[120, 150, 200, 250];
+  let updatedprice =  prices.map(price => price + price*0.1)
+  output4.innerText +=  `Prices with Tax: ${updatedprice.join(',')}\n `;
+  //step5
+  let coldDrinks = menuitems.filter(
+  item => item.toLowerCase().includes("iced")
+);
+
+output5.innerText = `Cold Drinks: ${coldDrinks.join(", ") || "None today!"}\n`;
+  
+</script>
+</body>
+</html>
